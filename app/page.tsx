@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Mail, Phone, MapPin, Globe } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { projects } from "@/lib/caseStudyData";
 
 export default function ArcneticPortfolio() {
   const [industriesOpen, setIndustriesOpen] = useState(false);
@@ -38,102 +39,6 @@ export default function ArcneticPortfolio() {
       document.removeEventListener("click", handleSmoothScroll);
     };
   }, []);
-
-  const projects = [
-    {
-      id: "carepulse",
-      title: "Carepulse: A Next-Generation Web App for Healthcare Management",
-      category: "Healthcare",
-      industry: "Healthcare / Technology",
-      expertise: [
-        "UI/UX Design",
-        "Web App Development",
-        "Cloud Architecture",
-        "Data Security",
-      ],
-      description:
-        "A comprehensive web application for healthcare providers, featuring patient management, appointment scheduling, and secure data handling.",
-      image: "/carepulse.png",
-      technologies: [
-        "Next.js",
-        "TypeScript",
-        "PostgreSQL",
-        "Tailwind CSS",
-        "Vercel",
-      ],
-      link: "/case-study/carepulse",
-    },
-    {
-      id: "rysunenergy",
-      title:
-        "RysunEnergy: Powering the Future with a Dynamic WordPress Solar Platform",
-      category: "Energy",
-      industry: "Renewable Energy",
-      expertise: [
-        "Web Design",
-        "CMS Development",
-        "PHP Development",
-        "Client Portal",
-      ],
-      description:
-        "A custom WordPress solution for a leading solar company, enabling client engagement and project showcases.",
-      image: "/rysun.png",
-      technologies: ["WordPress", "PHP", "CodeIgniter", "MySQL", "JavaScript"],
-      link: "/case-study/rysunenergy",
-    },
-    {
-      id: "deark",
-      title: "Deark: A Digital Showcase for Construction and Architecture",
-      category: "Construction",
-      industry: "Construction / Architecture",
-      expertise: [
-        "Web Development",
-        "UI/UX Design",
-        "CMS Integration",
-        "Portfolio Management",
-      ],
-      description:
-        "A bespoke WordPress site for building developers and architects to display portfolios and manage client inquiries.",
-      image: "/deark.png",
-      technologies: ["WordPress", "PHP", "CodeIgniter", "MySQL", "jQuery"],
-      link: "/case-study/deark",
-    },
-    {
-      id: "treetrace",
-      title:
-        "Tree Trace: Advanced Geo-Data Collection for Environmental Studies",
-      category: "Environmental Tech",
-      industry: "Environmental Science",
-      expertise: [
-        "Cloud App Development",
-        "Data Visualization",
-        "GIS Integration",
-        "Supabase Development",
-      ],
-      description:
-        "Cloud application for advanced data collection and geography study of flora, built for industry leaders Hindalco and JB Water Group.",
-      image: "/treetrace.png",
-      technologies: ["Next.js", "Supabase", "Vercel", "Mapbox", "TypeScript"],
-      link: "/case-study/treetrace",
-    },
-    {
-      id: "nexus-iot",
-      title: "Nexus IoT: A Scalable Platform for Smart Device Management",
-      category: "Technology",
-      industry: "Internet of Things (IoT)",
-      expertise: [
-        "IoT Architecture",
-        "Backend Development",
-        "Real-Time Data Processing",
-        "Dashboard Design",
-      ],
-      description:
-        "A robust IoT platform for real-time device monitoring, data analysis, and automated control systems.",
-      image: "/nexus-iot-dashboard.png",
-      technologies: ["Python", "Flask", "MQTT", "InfluxDB", "React"],
-      link: "/case-study/nexus-iot",
-    },
-  ];
 
   // Extract unique industries and expertise from projects
   const allIndustries = [
@@ -185,7 +90,7 @@ export default function ArcneticPortfolio() {
                 height={36}
                 className="rounded-full w-8 h-8 sm:w-9 sm:h-9"
               />
-              <span className="text-xl sm:text-3xl font-medium text-black">
+              <span className="text-xl sm:text-3xl font-normal text-black">
                 Arcnetic
               </span>
             </Link>
@@ -199,7 +104,10 @@ export default function ArcneticPortfolio() {
         className="pt-24 sm:pt-32 md:pt-40 pb-5 px-4 sm:px-6 min-h-[35vh]"
       >
         <div className="max-w-7xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-normal leading-tight text-black mb-4 md:mb-6">
+          <h1
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-tight text-black mb-4 md:mb-6"
+            style={{ fontFamily: "var(--font-quicksand)", fontWeight: 400 }}
+          >
             Elite Software Solutions
           </h1>
           <p className="text-lg sm:text-xl md:text-2xl text-gray-600 leading-relaxed">
@@ -218,13 +126,15 @@ export default function ArcneticPortfolio() {
               <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-2 text-black font-normal">
                 Case Studies
               </h2>
-              <p className="text-gray-600">({filteredProjects.length})</p>
+              <p className="text-gray-600 text-lg">
+                ({filteredProjects.length})
+              </p>
             </div>
             <div className="hidden sm:flex gap-2 sm:gap-4 flex-wrap">
               <div className="relative industries-dropdown">
                 <Button
                   variant="outline"
-                  className="rounded-full px-3 sm:px-4 md:px-6 py-2 border-gray-300 text-black hover:bg-gray-50 bg-transparent text-sm sm:text-base"
+                  className="rounded-full px-3 sm:px-4 md:px-8 py-5 border-gray-800 text-black hover:bg-gray-50 bg-transparent text-sm sm:text-lg"
                   onClick={() => {
                     setIndustriesOpen(!industriesOpen);
                     setExpertiseOpen(false);
@@ -261,7 +171,7 @@ export default function ArcneticPortfolio() {
               <div className="relative expertise-dropdown">
                 <Button
                   variant="outline"
-                  className="rounded-full px-3 sm:px-4 md:px-6 py-2 border-gray-300 text-black hover:bg-gray-50 bg-transparent text-sm sm:text-base"
+                  className="rounded-full px-3 sm:px-4 md:px-8 py-5 border-gray-800 text-black hover:bg-gray-50 bg-transparent text-sm sm:text-lg"
                   onClick={() => {
                     setExpertiseOpen(!expertiseOpen);
                     setIndustriesOpen(false);
@@ -306,7 +216,7 @@ export default function ArcneticPortfolio() {
                   className="group"
                 >
                   <div className="hover:opacity-80 transition-opacity">
-                    <div className="bg-gray-100 mb-6 sm:mb-8 overflow-hidden rounded-lg">
+                    <div className="bg-gray-100 mb-6 sm:mb-8 overflow-hidden">
                       <Image
                         src={project.image}
                         alt={project.title}
@@ -316,10 +226,10 @@ export default function ArcneticPortfolio() {
                       />
                     </div>
                     <div>
-                      <p className="text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base">
+                      <p className="text-gray-400 mb-2 sm:mb-3 text-sm sm:text-base">
                         {project.category}
                       </p>
-                      <h3 className="text-xl sm:text-2xl md:text-3xl font-normal text-black leading-tight group-hover:text-gray-700 transition-colors mb-6 sm:mb-10">
+                      <h3 className="text-xl sm:text-2xl md:text-2xl font-light text-black leading-tight group-hover:text-gray-700 transition-colors mb-6 sm:mb-10">
                         {project.title}
                       </h3>
                     </div>
@@ -363,25 +273,27 @@ export default function ArcneticPortfolio() {
             </div>
             <div className="md:col-span-2 space-y-8 sm:space-y-12">
               <div>
-                <p className="text-xs sm:text-sm uppercase tracking-widest text-gray-500 mb-3 sm:mb-4">
+                <p className="text-sm sm:text-md uppercase tracking-widest text-gray-500 mb-3 sm:mb-4">
                   Philosophy
                 </p>
                 <p className="text-lg sm:text-xl md:text-2xl text-black leading-relaxed font-light">
-                  At Arcnetic, we are architects of digital excellence. Our
-                  philosophy is rooted in the belief that superior software is
-                  born from the convergence of strategic thinking, elegant
-                  design, and impeccable engineering.
+                  At Arcnetic, we are architects of digital excellence. We
+                  believe that great software comes from combining smart
+                  strategy, clean design, and flawless engineering. We don't
+                  just write code; we build powerful, lasting solutions that
+                  help businesses grow and truly engage their users.
                 </p>
               </div>
               <div>
-                <p className="text-xs sm:text-sm uppercase tracking-widest text-gray-500 mb-3 sm:mb-4">
+                <p className="text-sm sm:text-md uppercase tracking-widest text-gray-500 mb-3 sm:mb-4">
                   Our Team
                 </p>
                 <p className="text-lg sm:text-xl md:text-2xl text-black leading-relaxed font-light">
-                  Our team is a curated collective of industry veterans and
-                  passionate innovators, dedicated to pushing the boundaries of
-                  technology while maintaining a steadfast commitment to
-                  quality, security, and scalability.
+                  Our team is a hand-picked group of experienced professionals
+                  and passionate innovators. We are dedicated to exploring new
+                  technological possibilities while holding firm to our
+                  commitment to quality, security, and building scalable
+                  software that you can trust.
                 </p>
               </div>
             </div>
@@ -408,20 +320,22 @@ export default function ArcneticPortfolio() {
               <h3 className="text-2xl sm:text-3xl font-normal text-black mb-4 sm:mb-6 border-b border-gray-200 pb-3 sm:pb-4">
                 Canada
               </h3>
-              <div className="space-y-4 sm:space-y-5 text-gray-800 font-light text-base sm:text-lg">
+              <div className="space-y-4 sm:space-y-5 text-gray-800 font-light text-base sm:text-md">
                 <p className="flex items-center">
                   <Mail className="mr-3 sm:mr-4 h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
-                  <span className="break-all">canada@arcnetic.com</span>
+                  <span className="break-all">
+                    {process.env.NEXT_PUBLIC_CANADA_EMAIL}
+                  </span>
                 </p>
                 <p className="flex items-center">
                   <Phone className="mr-3 sm:mr-4 h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
-                  <span>+1 (555) 123-4567</span>
+                  <span>{process.env.NEXT_PUBLIC_CANADA_PHONE}</span>
                 </p>
                 <div className="flex items-start">
                   <MapPin className="mr-3 sm:mr-4 h-4 w-4 sm:h-5 sm:w-5 text-gray-500 mt-1 flex-shrink-0" />
                   <div>
-                    <p>123 Tech Street</p>
-                    <p>Toronto, ON M5V 3A8, Canada</p>
+                    <p>{process.env.NEXT_PUBLIC_CANADA_ADDRESS_LINE1}</p>
+                    <p>{process.env.NEXT_PUBLIC_CANADA_ADDRESS_LINE2}</p>
                   </div>
                 </div>
               </div>
@@ -432,20 +346,27 @@ export default function ArcneticPortfolio() {
               <h3 className="text-2xl sm:text-3xl font-normal text-black mb-4 sm:mb-6 border-b border-gray-200 pb-3 sm:pb-4">
                 India
               </h3>
-              <div className="space-y-4 sm:space-y-5 text-gray-800 font-light text-base sm:text-lg">
+              <div className="space-y-4 sm:space-y-5 text-gray-800 font-light text-base sm:text-md">
                 <p className="flex items-center">
                   <Mail className="mr-3 sm:mr-4 h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
-                  <span className="break-all">india@arcnetic.com</span>
+                  <span className="break-all">
+                    {process.env.NEXT_PUBLIC_INDIA_EMAIL}
+                  </span>
                 </p>
-                <p className="flex items-center">
+                <div className="flex items-center">
                   <Phone className="mr-3 sm:mr-4 h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
-                  <span>+91 98765 43210</span>
-                </p>
+                  <div className="flex flex-col sm:flex-row sm:gap-2">
+                    <span>{process.env.NEXT_PUBLIC_INDIA_PHONE_1}</span>
+                    <span className="hidden sm:inline">|</span>
+                    <span>{process.env.NEXT_PUBLIC_INDIA_PHONE_2}</span>
+                  </div>
+                </div>
                 <div className="flex items-start">
                   <MapPin className="mr-3 sm:mr-4 h-4 w-4 sm:h-5 sm:w-5 text-gray-500 mt-1 flex-shrink-0" />
                   <div>
-                    <p>456 Innovation Hub</p>
-                    <p>Bangalore, KA 560001, India</p>
+                    <p>{process.env.NEXT_PUBLIC_INDIA_ADDRESS_LINE1}</p>
+                    <p>{process.env.NEXT_PUBLIC_INDIA_ADDRESS_LINE2}</p>
+                    <p>{process.env.NEXT_PUBLIC_INDIA_ADDRESS_LINE3}</p>
                   </div>
                 </div>
               </div>
